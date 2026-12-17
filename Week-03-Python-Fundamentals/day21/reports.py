@@ -19,9 +19,9 @@ def report_menu():
   while True:
 
     print("\nREPORT MANAGEMENT ")
-    print("1. Customer Report",customer_report)
-    print("2. Stock Report",stock_report)
-    print("3. Debt Report",debt_report)
+    print("1. Customer Report")
+    print("2. Stock Report")
+    print("3. Debt Report")
     print("4. Exit")
 
     choice = input("Select an option: ")

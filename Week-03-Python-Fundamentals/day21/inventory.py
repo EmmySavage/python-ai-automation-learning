@@ -51,21 +51,24 @@ def view_products(products):
         print("Balance",total)
         print("...............")
 def search_products(products):
-    product_id= int(input("Enter product id:"))
-    products = {
-            "id": product_id}
+    product_id = int(input("Enter product ID:"))
+
     for product in products:
-        total= product["total_amount"] * product["amount_paid"]
-        if product["id"] == id:
-            print("Name:",product["name"])
-            print("Item:", product["item"])
-            print("Balance",total)
+        if product["id"] == product_id:
+            total = product["price"] * product["quantity"]
+
+            print("Product found!")
+            print("Name:", product["name"])
+            print("Price:", product["price"])
+            print("Quantity:", product["quantity"])
+            print("Total inventory value:", total)
             print("...............")
             return
-            
-        print("product not found.")
+
+    print("Product not found.")
+
 def delete_product(products):
-    product_id= input("Enter product  id:")
+    product_id= int(input("Enter product  id:"))
     product = {
             "id": product_id}
     for product in products:
@@ -76,7 +79,6 @@ def delete_product(products):
 
             print("product removed!")
             return
-
     print("product not found.")
 def update_payment(products):
     product_id=int(input("Enter product id:"))
@@ -87,39 +89,39 @@ def update_payment(products):
     }
     for product in products:
         if product["id"]==product_id:
-            product["amount_paid"] += payment
+            product["price"] += payment
             print("Payment Accepted")
             return
-        print("Products not found")
-def sell_product(products, product_id, quantity):
+    print("Products not found")
+
+def sell_product(products):
+    product_id = int(input("Enter product ID: "))
 
     for product in products:
-
         if product["id"] == product_id:
-
+            quantity = int(input("Enter quantity to sell: "))
             if quantity <= 0:
                 print("Invalid quantity.")
-
             elif quantity > product["quantity"]:
-                print("Insufficient stock.Rejected!!!!!")
-
+                print("Insufficient stock. Sale rejected!")
             else:
                 product["quantity"] -= quantity
-
                 print("Sale successful!")
+                print("Product:", product["name"])
+                print("Quantity sold:", quantity)
                 print("Remaining stock:", product["quantity"])
-
             return
+
     print("Product not found.")
 def inventory_menu():
  while True:
 
     print("\n INVENTORY MANAGEMENT ")
-    print("1. Add Products",add_new_products)
-    print("2. View Products",view_products)
-    print("3. Update Products record",update_payment)
-    print("4. Delete Products record",delete_product)
-    print("5. Search for a Products",search_products)
+    print("1. Add Products")
+    print("2. View Products")
+    print("3. Update Products record")
+    print("4. Delete Products record")
+    print("5. Search for a Products")
     print("6. Exit")
 
     choice = input("Select an option: ")

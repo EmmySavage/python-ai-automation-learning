@@ -116,11 +116,11 @@ def customer_menu():
   while True:
 
     print("\nCUSTOMER MANAGEMENT SYSTEM")
-    print("1. Add Customer",add_customer)
-    print("2. View Customers",view_customers)
-    print("3. Update Customer record",update_payment)
-    print("4. Delete customer record",delete_customer)
-    print("5. Search for a customer",search_customer)
+    print("1. Add Customer")
+    print("2. View Customers")
+    print("3. Update Customer record")
+    print("4. Delete customer record")
+    print("5. Search for a customer")
     print("6. Exit")
 
     choice = input("Select an option: ")
